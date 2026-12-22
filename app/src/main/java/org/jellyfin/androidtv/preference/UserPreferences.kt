@@ -49,7 +49,7 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		/**
 		 * Behavior of app background while browsing
 		 */
-		var backdropBehavior = enumPreference("backdrop_behavior", BackdropBehavior.BACKDROP_WITH_BLUR)
+		var backdropBehavior = enumPreference("backdrop_behavior", BackdropBehavior.BACKDROP_WITHOUT_BLUR)
 
 		/* Playback - General*/
 		/**
@@ -261,7 +261,7 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		/**
 		 * Timeout before showing the screensaver in app, depends on [screensaverInAppEnabled].
 		 */
-		var screensaverInAppTimeout = longPreference("screensaver_inapp_timeout", 30.seconds.inWholeMilliseconds)
+		var screensaverInAppTimeout = longPreference("screensaver_inapp_timeout", 1.minutes.inWholeMilliseconds)
 
 		/**
 		 * Age rating used to filter items in the screensaver. Use -1 to disable (omits parameter from requests).

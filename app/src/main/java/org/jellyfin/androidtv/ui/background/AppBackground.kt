@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,7 +34,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.data.service.BackgroundService
+import org.jellyfin.androidtv.preference.UserPreferences
+import org.jellyfin.androidtv.preference.constant.BackdropBehavior
+import org.jellyfin.androidtv.ui.gqcustom.GQScreenCommon
 import org.jellyfin.androidtv.ui.gqcustom.customBlur
+import org.jellyfin.androidtv.ui.settings.compat.rememberPreference
 import org.koin.compose.koinInject
 
 @Composable
@@ -90,7 +95,16 @@ fun AppBackground(
 	serverAddress: String? = null
 ) {
 	val currentBackground by backgroundService.currentBackground.collectAsState()
-	val blurBackground by backgroundService.blurBackground.collectAsState()
+	// --------- GQ Modify START --------
+	val blurBackgroundState by GQScreenCommon.modifyBackdropScreenFlow.collectAsState()
+	val backgroundServiceBlur by backgroundService.blurBackground.collectAsState()
+	val blurBackground by remember(blurBackgroundState) {
+		derivedStateOf {
+			if (blurBackgroundState == null) backgroundServiceBlur else blurBackgroundState == BackdropBehavior.BACKDROP_WITH_BLUR
+		}
+	}
+	//val blurBackground by backgroundService.blurBackground.collectAsState()
+	// --------- GQ Modify END --------
 	val enabled by backgroundService.enabled.collectAsState()
 
 	if (enabled) {

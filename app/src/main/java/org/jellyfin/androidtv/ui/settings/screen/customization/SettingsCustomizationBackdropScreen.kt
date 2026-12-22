@@ -3,9 +3,11 @@ package org.jellyfin.androidtv.ui.settings.screen.customization
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.launch
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.constant.BackdropBehavior
@@ -13,6 +15,7 @@ import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.base.form.RadioButton
 import org.jellyfin.androidtv.ui.base.list.ListButton
 import org.jellyfin.androidtv.ui.base.list.ListSection
+import org.jellyfin.androidtv.ui.gqcustom.GQScreenCommon
 import org.jellyfin.androidtv.ui.navigation.LocalRouter
 import org.jellyfin.androidtv.ui.navigation.focus.focusKey
 import org.jellyfin.androidtv.ui.settings.compat.rememberPreference
@@ -24,6 +27,7 @@ fun SettingsCustomizationBackdropScreen() {
 	val router = LocalRouter.current
 	val userPreferences = koinInject<UserPreferences>()
 	var backdropBehavior by rememberPreference(userPreferences, UserPreferences.backdropBehavior)
+	val coroutineScope = rememberCoroutineScope()
 
 	SettingsColumn {
 		item {
@@ -38,6 +42,9 @@ fun SettingsCustomizationBackdropScreen() {
 				headingContent = { Text(stringResource(entry.nameRes)) },
 				trailingContent = { RadioButton(checked = backdropBehavior == entry) },
 				onClick = {
+					coroutineScope.launch {
+						GQScreenCommon.modifyBackdropScreenFlow.emit(entry)
+					}
 					backdropBehavior = entry
 					router.back()
 				},

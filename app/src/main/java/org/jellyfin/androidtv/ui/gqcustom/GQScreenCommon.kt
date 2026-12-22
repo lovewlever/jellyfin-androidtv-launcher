@@ -4,7 +4,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
+import org.jellyfin.androidtv.preference.constant.BackdropBehavior
 import java.io.IOException
 
 object GQScreenCommon {
@@ -28,4 +31,5 @@ object GQScreenCommon {
 		}
 	}
 
+	val modifyBackdropScreenFlow: MutableStateFlow<BackdropBehavior?> = MutableStateFlow(null)
 }
